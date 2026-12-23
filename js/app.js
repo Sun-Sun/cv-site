@@ -159,7 +159,7 @@
       inner.setAttribute('fill', q.color);
 
       const yearTxt = document.createElementNS(svgNS, 'text');
-      yearTxt.setAttribute('y', '30');
+      yearTxt.setAttribute('y', '35');
       yearTxt.setAttribute('text-anchor', 'middle');
       yearTxt.setAttribute('fill', idx === state.activeQuestIdx ? '#c4b5fd' : '#94a3b8');
       yearTxt.setAttribute('font-size', '12');
@@ -168,7 +168,7 @@
       yearTxt.textContent = q.yearShort;
 
       const labelTxt = document.createElementNS(svgNS, 'text');
-      labelTxt.setAttribute('y', '-20');
+      labelTxt.setAttribute('y', '-28');
       labelTxt.setAttribute('text-anchor', 'middle');
       labelTxt.setAttribute('fill', idx === state.activeQuestIdx ? '#ffffff' : '#cbd5e1');
       labelTxt.setAttribute('font-size', '12');

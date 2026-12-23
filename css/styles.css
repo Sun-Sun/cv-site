@@ -1261,12 +1261,17 @@ button {
   width: 100%;
   max-width: 640px;
   max-height: 88vh;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
   background: #0a1022;
 }
 
 .modal-body {
   padding: 22px 24px 24px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(129, 140, 248, 0.45) transparent;
 }
 
 .modal-head {
