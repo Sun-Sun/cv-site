@@ -116,6 +116,14 @@
   if (btnCopyEmail) btnCopyEmail.addEventListener('click', copyEmail);
   if (btnCommsEmail) btnCommsEmail.addEventListener('click', copyEmail);
 
+  document.querySelectorAll('[data-request-gitea]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playTone(620, 0.06);
+      showToast('REBOOT01 GITEA // PRIVATE REPO — EMAIL FOR ACCESS');
+      document.getElementById('comms')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
   const btnPrint = document.getElementById('btn-print');
   if (btnPrint) {
     btnPrint.addEventListener('click', () => {
@@ -389,11 +397,12 @@
     grid.innerHTML = filtered.map(p => {
       const inspected = state.inspectedProjects.has(p.id);
       const matchesSkill = !state.selectedSkill || p.stack.includes(state.selectedSkill);
+      const isRequest = p.repoAccess === 'request';
       return `
         <button type="button" class="hud-frame project-card ${inspected ? 'inspected' : ''} ${matchesSkill ? '' : 'dimmed'}" data-project="${p.id}">
           <div class="proj-top">
             <span class="proj-slot">${p.slot}</span>
-            <span class="proj-year">${p.year}</span>
+            <span class="proj-access-badge ${isRequest ? '' : 'public'}">${isRequest ? 'On Request' : 'GitHub'} &middot; ${p.year}</span>
           </div>
           <h3 class="proj-title">${p.title}</h3>
           <p class="proj-summary">${p.summary}</p>
@@ -438,9 +447,24 @@
     document.getElementById('modal-bullets').innerHTML = p.bullets.map(b => `<li>${b}</li>`).join('');
     document.getElementById('modal-stack').innerHTML = p.stack.map(s => `<span class="tag-chip">${s}</span>`).join('');
 
+    const accessNoteEl = document.getElementById('modal-access-note');
     const repoLink = document.getElementById('modal-repo-link');
-    repoLink.href = p.repoUrl;
-    repoLink.textContent = `${p.repoLabel} ↗`;
+    if (p.repoAccess === 'request') {
+      if (accessNoteEl) {
+        accessNoteEl.textContent = p.accessNote || 'Private Reboot01 repository — source code & walkthrough available on request.';
+        accessNoteEl.classList.remove('hidden');
+      }
+      const subject = encodeURIComponent(`Source Code Request — ${p.title}`);
+      const body = encodeURIComponent(`Hi Mahmood,\n\nI saw "${p.title}" on your portfolio and would love to request access to the source code or a quick walkthrough.\n`);
+      repoLink.href = `mailto:${DATA.profile.email}?subject=${subject}&body=${body}`;
+      repoLink.removeAttribute('target');
+      repoLink.textContent = 'Request Source Access ✉';
+    } else {
+      if (accessNoteEl) accessNoteEl.classList.add('hidden');
+      repoLink.href = p.repoUrl;
+      repoLink.setAttribute('target', '_blank');
+      repoLink.textContent = `${p.repoLabel} ↗`;
+    }
 
     projectModal.classList.remove('hidden');
     playTone(700, 0.07);

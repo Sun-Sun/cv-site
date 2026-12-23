@@ -159,8 +159,10 @@ window.PORTFOLIO_DATA = {
       summary: 'Built a custom reactive frontend framework from scratch and powered a live WebSocket multiplayer Bomberman arena directly on top of it.',
       categories: ['frontend', 'realtime'],
       stack: ['JavaScript (ES6+)', 'Custom SPA / Virtual DOM', 'WebSockets (Gorilla)', 'HTML5 & CSS3'],
-      repoUrl: 'https://learn.reboot01.com/git/mmarzooq',
-      repoLabel: 'View on Gitea',
+      repoAccess: 'request',
+      repoUrl: null,
+      repoLabel: 'Source Code on Request',
+      accessNote: 'Hosted on private Reboot01 Gitea — source code & live walkthrough available on request.',
       bullets: [
         'Architected a zero-dependency frontend JavaScript framework featuring declarative/virtual DOM abstraction, reactive state management, client-side routing, and custom event delegation.',
         'Built a real-time multiplayer Bomberman game directly on top of the custom framework, synchronizing player movement, bomb detonation physics, collision detection, and live lobby chat over WebSockets.'
@@ -175,8 +177,10 @@ window.PORTFOLIO_DATA = {
       summary: 'Full-stack community platform with session auth, public/private access controls, group events, real-time messaging, and Dockerized deployment.',
       categories: ['go', 'realtime', 'frontend'],
       stack: ['Go (Golang)', 'JavaScript (ES6+)', 'SQL (SQLite, MySQL)', 'WebSockets (Gorilla)', 'Docker', 'Relational Schema Migrations'],
-      repoUrl: 'https://learn.reboot01.com/git/mmarzooq',
-      repoLabel: 'View on Gitea',
+      repoAccess: 'request',
+      repoUrl: null,
+      repoLabel: 'Source Code on Request',
+      accessNote: 'Hosted on private Reboot01 Gitea — source code & live walkthrough available on request.',
       bullets: [
         'Engineered a full-stack social web application with session-based authentication, public/private profile access controls, follower graphs, group event coordination, and real-time private and group messaging.',
         'Designed versioned SQLite database migrations and containerized the backend and frontend services with Docker for reproducible deployment.'
@@ -191,8 +195,10 @@ window.PORTFOLIO_DATA = {
       summary: 'Interactive developer analytics dashboard rendering dynamic SVG charts for XP progression, code audit ratios, and project completion metrics.',
       categories: ['frontend'],
       stack: ['GraphQL', 'JavaScript (ES6+)', 'JWT Authentication', 'HTML5 & CSS3'],
-      repoUrl: 'https://learn.reboot01.com/git/mmarzooq',
-      repoLabel: 'View on Gitea',
+      repoAccess: 'request',
+      repoUrl: null,
+      repoLabel: 'Source Code on Request',
+      accessNote: 'Hosted on private Reboot01 Gitea — source code & live walkthrough available on request.',
       bullets: [
         'Developed an interactive developer analytics dashboard querying a GraphQL API with JWT authentication.',
         'Rendered dynamic, data-driven SVG charts visualizing XP progression, code audit ratios, and project completion metrics without heavy charting libraries.'
@@ -207,8 +213,10 @@ window.PORTFOLIO_DATA = {
       summary: 'SPA discussion forum and instant chat platform featuring persistent history, live online/offline presence, and typing-in-progress indicators.',
       categories: ['go', 'realtime', 'frontend'],
       stack: ['Go (Golang)', 'JavaScript (ES6+)', 'SQL (SQLite, MySQL)', 'WebSockets (Gorilla)', 'Concurrent Backend Systems'],
-      repoUrl: 'https://learn.reboot01.com/git/mmarzooq',
-      repoLabel: 'View on Gitea',
+      repoAccess: 'request',
+      repoUrl: null,
+      repoLabel: 'Source Code on Request',
+      accessNote: 'Hosted on private Reboot01 Gitea — source code & live walkthrough available on request.',
       bullets: [
         'Built a single-page real-time discussion forum and instant messaging platform backed by Go and SQLite.',
         'Implemented persistent chat history, live online/offline presence tracking, and real-time typing-in-progress indicators over Gorilla WebSockets.'
@@ -223,8 +231,10 @@ window.PORTFOLIO_DATA = {
       summary: 'Graph traversal and max-flow optimization engine routing concurrent multi-agent traffic across complex graphs in the minimum number of turns.',
       categories: ['go', 'algorithms'],
       stack: ['Go (Golang)', 'Graph & Pathfinding Algorithms', 'Concurrent Backend Systems'],
-      repoUrl: 'https://learn.reboot01.com/git/mmarzooq',
-      repoLabel: 'View on Gitea',
+      repoAccess: 'request',
+      repoUrl: null,
+      repoLabel: 'Source Code on Request',
+      accessNote: 'Hosted on private Reboot01 Gitea — source code & live walkthrough available on request.',
       bullets: [
         'Implemented a graph traversal and network-flow optimization solver in Go using BFS and Edmonds-Karp pathfinding algorithms.',
         'Optimized disjoint path selection and turn scheduling to route multi-agent traffic across complex colony graphs in the minimum number of turns.'
@@ -239,8 +249,10 @@ window.PORTFOLIO_DATA = {
       summary: 'Consumes external artist and tour REST APIs to deliver interactive multi-criteria filtering, timelines, and geospatial tour visualizations.',
       categories: ['go', 'frontend'],
       stack: ['Go (Golang)', 'REST APIs', 'HTML5 & CSS3'],
-      repoUrl: 'https://learn.reboot01.com/git/mmarzooq',
-      repoLabel: 'View on Gitea',
+      repoAccess: 'request',
+      repoUrl: null,
+      repoLabel: 'Source Code on Request',
+      accessNote: 'Hosted on private Reboot01 Gitea — source code & live walkthrough available on request.',
       bullets: [
         'Created a full-stack Go web service consuming external artist and tour REST APIs with resilient server-side handling.',
         'Built multi-criteria search filtering alongside interactive timeline and location visualizations.'
@@ -255,8 +267,10 @@ window.PORTFOLIO_DATA = {
       summary: 'Event-driven Discord automation bot handling custom command parsing, automated server workflows, and external API integrations.',
       categories: ['algorithms', 'realtime'],
       stack: ['Node.js', 'JavaScript (ES6+)', 'Automated Bots', 'REST APIs'],
+      repoAccess: 'public',
       repoUrl: 'https://github.com/Sun-Sun',
       repoLabel: 'View on GitHub',
+      accessNote: null,
       bullets: [
         'Developed and maintained an event-driven Discord bot handling custom command parsing and modular handler routing.',
         'Automated community server workflows and integrated external REST APIs for live utility responses.'

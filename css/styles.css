@@ -567,6 +567,19 @@ button {
   background: rgba(56, 189, 248, 0.2);
 }
 
+.ext-chip-request {
+  cursor: pointer;
+  border-style: dashed;
+  border-color: rgba(168, 85, 247, 0.45);
+  color: var(--violet-300);
+}
+
+.ext-chip-request:hover {
+  border-color: var(--violet-400);
+  background: rgba(168, 85, 247, 0.18);
+  color: #fff;
+}
+
 /* ==========================================================================
    SHARED SECTION HEADERS & CARDS
    ========================================================================== */
@@ -1064,6 +1077,31 @@ button {
 
 .proj-slot { color: var(--blue-400); font-weight: 600; }
 .proj-year { color: var(--text-muted); }
+
+.proj-access-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border: 1px dashed rgba(168, 85, 247, 0.45);
+  background: rgba(168, 85, 247, 0.1);
+  color: var(--violet-300);
+}
+
+.proj-access-badge.public {
+  border-style: solid;
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.1);
+  color: #bae6fd;
+}
+
+.modal-access-note {
+  margin-top: 16px;
+  padding: 10px 13px;
+  font-size: 13px;
+  color: var(--violet-300);
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px dashed rgba(168, 85, 247, 0.4);
+}
 
 .proj-title {
   margin: 0;
