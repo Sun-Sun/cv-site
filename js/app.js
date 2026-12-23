@@ -497,6 +497,7 @@
     { label: 'Jump to Attributes Radar & Skill Matrix', tag: 'SECTION', run: () => document.getElementById('attributes')?.scrollIntoView({ behavior: 'smooth' }) },
     { label: 'Jump to Selected Engineering Projects', tag: 'SECTION', run: () => document.getElementById('loadout')?.scrollIntoView({ behavior: 'smooth' }) },
     { label: 'Jump to Education, Languages & Leadership', tag: 'SECTION', run: () => document.getElementById('perks')?.scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Play Astral Pong vs AI', tag: 'ARCADE', run: () => document.getElementById('arcade')?.scrollIntoView({ behavior: 'smooth' }) },
     { label: 'Jump to Contact / Comms', tag: 'SECTION', run: () => document.getElementById('comms')?.scrollIntoView({ behavior: 'smooth' }) },
     { label: 'Switch Attributes: Go & Distributed Systems', tag: 'LOADOUT', run: () => { renderSpec('systems'); document.getElementById('attributes')?.scrollIntoView({ behavior: 'smooth' }); } },
     { label: 'Switch Attributes: Frontend & Interactive UI', tag: 'LOADOUT', run: () => { renderSpec('frontend'); document.getElementById('attributes')?.scrollIntoView({ behavior: 'smooth' }); } },
@@ -642,6 +643,9 @@
     resize();
     draw();
   }
+
+  // Expose shared HUD hooks for mini-game modules
+  window.ASTRAL_HUD = { playTone, showToast };
 
   // =========================================================================
   // BOOT
