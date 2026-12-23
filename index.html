@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahmood Marzooq — Full-Stack &amp; Backend Software Engineer</title>
+  <meta name="description" content="Interactive portfolio &amp; CV of Mahmood Marzooq — Full-Stack &amp; Backend Software Engineer specializing in Go, JavaScript/TypeScript, Rust, and real-time distributed systems." />
+  <meta name="theme-color" content="#050711" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mahmood Marzooq — Full-Stack &amp; Backend Software Engineer" />
+  <meta property="og:description" content="Explore Mahmood Marzooq's career constellation, engineering attributes, and systems projects." />
+  <meta property="og:type" content="website" />
+
+  <!-- Clean SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050711'/%3E%3Cpath d='M8 18V8h10M56 46v10H46' stroke='%2338bdf8' stroke-width='3' fill='none'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%23e0f2fe'%3EMM%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts: Geometric Display + Crisp Mono + Readable Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle interactive constellation canvas -->
+  <canvas id="astral-canvas" aria-hidden="true"></canvas>
+  <div class="astral-grid-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow glow-blue" aria-hidden="true"></div>
+  <div class="ambient-glow glow-violet" aria-hidden="true"></div>
+
+  <!-- Toast notifications -->
+  <div id="hud-toast-container" class="hud-toast-container" aria-live="polite"></div>
+
+  <!-- TOP NAVIGATION HUD -->
+  <header class="top-hud">
+    <div class="hud-inner">
+      <a href="#top" class="brand-lockup" aria-label="Mahmood Marzooq Home">
+        <span class="brand-crest">MM</span>
+        <span class="brand-text">
+          <span class="brand-name">MAHMOOD MARZOOQ</span>
+          <span class="brand-sub">FULL-STACK &amp; BACKEND ENGINEER</span>
+        </span>
+      </a>
+
+      <nav class="hud-nav" aria-label="Primary Navigation">
+        <a href="#quest-map" class="nav-link"><span class="nav-idx">01</span> Quest Map</a>
+        <a href="#attributes" class="nav-link"><span class="nav-idx">02</span> Attributes</a>
+        <a href="#loadout" class="nav-link"><span class="nav-idx">03</span> Loadout</a>
+        <a href="#perks" class="nav-link"><span class="nav-idx">04</span> Perks</a>
+        <a href="#comms" class="nav-link"><span class="nav-idx">05</span> Comms</a>
+      </nav>
+
+      <div class="hud-controls">
+        <button id="btn-palette" class="hud-pill" title="Quick Navigation Palette (Press /)" aria-label="Open Quick Jump Palette">
+          <span class="mono">/</span> <span class="hide-sm">Jump</span>
+        </button>
+        <button id="btn-sfx" class="hud-pill" aria-pressed="false" title="Toggle subtle sci-fi HUD audio">
+          <span class="sfx-dot" id="sfx-dot"></span>
+          <span>SFX: <strong id="sfx-label">OFF</strong></span>
+        </button>
+        <button id="btn-print" class="hud-btn-primary" title="Print or Save as PDF">
+          Export CV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+
+    <!-- HERO / OPERATOR DOSSIER -->
+    <section class="hero-section">
+      <div class="hud-frame hero-card">
+        <div class="hero-top-row">
+          <div class="status-cluster">
+            <span class="status-pill">
+              <span class="pulse-dot"></span>
+              ONLINE &middot; ADLIYA, BAHRAIN
+            </span>
+            <span class="rank-pill">8+ YRS INDUSTRY EXP</span>
+            <span class="rank-pill violet">REBOOT01 FELLOW</span>
+          </div>
+          <div class="sync-meter" title="Explore quests and inspect projects to reach 100% Dossier Sync">
+            <span class="sync-label">DOSSIER SYNC</span>
+            <div class="sync-track"><div id="sync-fill" class="sync-fill" style="width: 18%;"></div></div>
+            <span id="sync-value" class="sync-value">18%</span>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow mono">OPERATOR DOSSIER // PROFILE_01</div>
+            <h1 class="hero-title">
+              Mahmood <span class="gradient-text">Marzooq</span>
+            </h1>
+            <p class="hero-role">Full-Stack &amp; Backend Software Engineer</p>
+            <p class="hero-summary">
+              Software Engineer with a BSc (Hons) in Computer Science and <strong>8+ years</strong> across full-stack web development, mobile engineering, and enterprise technical architecture. Specializing in <strong>Go</strong>, <strong>JavaScript/TypeScript</strong>, <strong>Rust</strong>, and real-time distributed systems—building low-dependency frameworks, concurrent backend services, and graph algorithms from scratch.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#quest-map" class="cta-primary">
+                Explore Quest Map <span aria-hidden="true">&darr;</span>
+              </a>
+              <a href="#loadout" class="cta-secondary">
+                Inspect Projects <span class="mono">[7]</span>
+              </a>
+              <button id="btn-copy-email" class="cta-ghost" type="button">
+                Copy Email
+              </button>
+            </div>
+          </div>
+
+          <aside class="hero-telemetry">
+            <div class="telemetry-row">
+              <span class="t-key">CORE STACK</span>
+              <span class="t-val">Go &middot; JS/TS &middot; Rust &middot; SQL</span>
+            </div>
+            <div class="telemetry-row">
+              <span class="t-key">SPECIALTY</span>
+              <span class="t-val">Real-Time &amp; Distributed Systems</span>
+            </div>
+            <div class="telemetry-row">
+              <span class="t-key">EDUCATION</span>
+              <span class="t-val">BSc (Hons) CS &middot; Reboot01</span>
+            </div>
+            <div class="telemetry-row">
+              <span class="t-key">ENTERPRISE IMPACT</span>
+              <span class="t-val accent-blue">$5M+ EU Contract Wins</span>
+            </div>
+            <div class="telemetry-links">
+              <a href="https://github.com/Sun-Sun" target="_blank" rel="noopener noreferrer" class="ext-chip">GitHub &#8599;</a>
+              <a href="https://learn.reboot01.com/git/mmarzooq" target="_blank" rel="noopener noreferrer" class="ext-chip">Gitea &#8599;</a>
+              <a href="https://www.linkedin.com/in/mahmood-marzooq-522b5773" target="_blank" rel="noopener noreferrer" class="ext-chip">LinkedIn &#8599;</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: CAREER CONSTELLATION QUEST MAP -->
+    <section id="quest-map" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker mono">01 // PROGRESSION TRAJECTORY</div>
+          <h2 class="section-title">Career Constellation Quest Map</h2>
+        </div>
+        <div class="quest-nav-controls">
+          <button id="btn-quest-prev" class="hud-pill" type="button" aria-label="Previous Quest">&larr; Prev</button>
+          <span id="quest-counter" class="mono quest-counter">04 / 04</span>
+          <button id="btn-quest-next" class="hud-pill" type="button" aria-label="Next Quest">Next &rarr;</button>
+        </div>
+      </div>
+
+      <div class="quest-layout">
+        <!-- Constellation Canvas Box -->
+        <div class="hud-frame quest-map-card">
+          <div class="card-bar">
+            <span class="mono text-sky">SECTOR // CAREER TIMELINE (2014&ndash;2026)</span>
+            <span class="mono text-muted">Click any star node to lock reticle</span>
+          </div>
+
+          <div class="constellation-wrap">
+            <svg id="constellation-svg" viewBox="0 0 640 230" class="constellation-svg" role="img" aria-label="Interactive career timeline constellation map">
+              <defs>
+                <linearGradient id="trajGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6" />
+                  <stop offset="50%" stop-color="#818cf8" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#c084fc" stop-opacity="1" />
+                </linearGradient>
+                <filter id="nodeGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Subtle horizontal coordinate ruler -->
+              <line x1="30" y1="200" x2="610" y2="200" stroke="rgba(148,163,184,0.16)" stroke-width="1" />
+              <line x1="80" y1="196" x2="80" y2="204" stroke="rgba(56,189,248,0.35)" />
+              <line x1="240" y1="196" x2="240" y2="204" stroke="rgba(96,165,250,0.35)" />
+              <line x1="405" y1="196" x2="405" y2="204" stroke="rgba(129,140,248,0.4)" />
+              <line x1="560" y1="196" x2="560" y2="204" stroke="rgba(192,132,252,0.5)" />
+
+              <!-- Glow Underlay + Main Constellation Trajectory -->
+              <polyline points="80,145 240,86 405,124 560,64" fill="none" stroke="rgba(56,189,248,0.16)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="80,145 240,86 405,124 560,64" fill="none" stroke="url(#trajGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Side-quest faint branch from 2014 (University Leadership) -->
+              <polyline points="80,145 142,174" fill="none" stroke="rgba(168,85,247,0.35)" stroke-width="1.2" stroke-dasharray="4 4" />
+              <circle cx="142" cy="174" r="3" fill="#a855f7" opacity="0.7" />
+              <text x="150" y="178" fill="#94a3b8" font-size="12" font-family="JetBrains Mono, monospace">Futsal &amp; Volleyball</text>
+
+              <!-- Target Lock Reticle -->
+              <g id="quest-reticle" transform="translate(560, 64)">
+                <circle r="27" fill="none" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="7 5" class="reticle-spin" />
+                <circle r="18" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.4" />
+                <line x1="-24" y1="0" x2="-15" y2="0" stroke="#38bdf8" stroke-width="1.2" />
+                <line x1="15" y1="0" x2="24" y2="0" stroke="#38bdf8" stroke-width="1.2" />
+                <line x1="0" y1="-24" x2="0" y2="-15" stroke="#38bdf8" stroke-width="1.2" />
+                <line x1="0" y1="15" x2="0" y2="24" stroke="#38bdf8" stroke-width="1.2" />
+              </g>
+
+              <!-- Star Nodes populated dynamically via JS -->
+              <g id="constellation-nodes"></g>
+            </svg>
+          </div>
+
+          <div class="quest-quick-pills" id="quest-quick-pills" role="tablist" aria-label="Select Career Milestone"></div>
+        </div>
+
+        <!-- Mission Briefing Detail Panel -->
+        <article class="hud-frame quest-briefing-card" aria-live="polite">
+          <div class="card-bar">
+            <span id="brief-code" class="mono text-violet">QUEST 04 // ACTIVE</span>
+            <span id="brief-status" class="status-tag">IN PROGRESS</span>
+          </div>
+          <div class="brief-body">
+            <div id="brief-org" class="brief-org mono">Reboot01 Coding Institute (01 Edu) &middot; Bahrain</div>
+            <h3 id="brief-title" class="brief-title">Full-Stack &amp; Systems Software Development Program</h3>
+            <div id="brief-dates" class="brief-dates mono">Apr 2025 &ndash; Present</div>
+
+            <ul id="brief-bullets" class="brief-bullets"></ul>
+
+            <div class="brief-footer">
+              <div class="mono text-muted" style="margin-bottom: 8px;">KEY TECHNOLOGIES &amp; DOMAINS</div>
+              <div id="brief-tags" class="tag-row"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ATTRIBUTES RADAR & SKILL MATRIX -->
+    <section id="attributes" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker mono">02 // CHARACTER TELEMETRY</div>
+          <h2 class="section-title">Engineering Attributes &amp; Skill Matrix</h2>
+        </div>
+        <div class="spec-switcher" role="tablist" aria-label="Attribute Loadout Presets">
+          <button class="spec-btn active" data-spec="balanced" role="tab" aria-selected="true" type="button">Balanced</button>
+          <button class="spec-btn" data-spec="systems" role="tab" aria-selected="false" type="button">Go &amp; Systems</button>
+          <button class="spec-btn" data-spec="frontend" role="tab" aria-selected="false" type="button">Frontend &amp; UI</button>
+        </div>
+      </div>
+
+      <div class="attributes-grid">
+        <!-- Hex Radar + Bars -->
+        <div class="hud-frame radar-card">
+          <div class="card-bar">
+            <span id="spec-title" class="mono text-sky">LOADOUT // BALANCED FULL-STACK</span>
+            <span class="mono text-muted">Hover stat to resonate skills</span>
+          </div>
+
+          <div class="radar-stage">
+            <svg viewBox="0 0 300 250" class="radar-svg" role="img" aria-label="Six-axis engineering attributes radar chart">
+              <!-- Hex Grid Rings -->
+              <polygon points="150,28 242,81 242,187 150,240 58,187 58,81" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="1" />
+              <polygon points="150,55 219,95 219,173 150,213 81,173 81,95" fill="none" stroke="rgba(148,163,184,0.13)" stroke-width="1" />
+              <polygon points="150,82 196,108 196,160 150,186 104,160 104,108" fill="none" stroke="rgba(148,163,184,0.1)" stroke-width="1" />
+              <polygon points="150,108 173,121 173,147 150,160 127,147 127,121" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="1" />
+
+              <!-- Axis Spokes -->
+              <line x1="150" y1="28" x2="150" y2="240" stroke="rgba(148,163,184,0.12)" />
+              <line x1="58" y1="81" x2="242" y2="187" stroke="rgba(148,163,184,0.12)" />
+              <line x1="242" y1="81" x2="58" y2="187" stroke="rgba(148,163,184,0.12)" />
+
+              <defs>
+                <linearGradient id="radarFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#a855f7" stop-opacity="0.34" />
+                </linearGradient>
+                <linearGradient id="radarStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#c084fc" />
+                </linearGradient>
+              </defs>
+
+              <!-- Dynamic Polygon -->
+              <polygon id="radar-polygon" points="150,38 232,86 232,182 150,226 70,180 72,88" fill="url(#radarFill)" stroke="url(#radarStroke)" stroke-width="2.2" />
+              <g id="radar-dots"></g>
+
+              <!-- Axis Labels -->
+              <text x="150" y="16" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">BACKEND / GO</text>
+              <text x="250" y="84" text-anchor="start" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">FRONTEND</text>
+              <text x="250" y="191" text-anchor="start" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">REAL-TIME</text>
+              <text x="150" y="250" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">ALGORITHMS</text>
+              <text x="50" y="191" text-anchor="end" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">SYSTEMS</text>
+              <text x="50" y="84" text-anchor="end" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">DELIVERY</text>
+            </svg>
+          </div>
+
+          <div id="attribute-bars" class="attribute-bars"></div>
+        </div>
+
+        <!-- Categorized Skill Matrix -->
+        <div class="hud-frame skills-card">
+          <div class="card-bar">
+            <span class="mono text-violet">TECHNICAL ARSENAL</span>
+            <button id="btn-clear-skill" class="text-link mono hidden" type="button">Clear Highlight</button>
+          </div>
+          <p class="skills-hint">Click any skill chip to highlight matching projects in your Loadout below.</p>
+          <div id="skills-matrix" class="skills-matrix"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: EQUIPPED PROJECTS (LOADOUT) -->
+    <section id="loadout" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker mono">03 // EQUIPPED BUILDS</div>
+          <h2 class="section-title">Selected Engineering Projects</h2>
+        </div>
+        <div class="loadout-meta">
+          <span id="inspected-counter" class="mono inspected-pill">INSPECTED: 0 / 7</span>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filter projects by category">
+        <button class="filter-chip active" data-filter="all" type="button">All Builds <span class="mono">[7]</span></button>
+        <button class="filter-chip" data-filter="go" type="button">Go &amp; Backend</button>
+        <button class="filter-chip" data-filter="realtime" type="button">Real-Time / WS</button>
+        <button class="filter-chip" data-filter="frontend" type="button">Frontend &amp; SVG</button>
+        <button class="filter-chip" data-filter="algorithms" type="button">Algorithms &amp; Bots</button>
+      </div>
+
+      <div id="active-skill-banner" class="active-skill-banner hidden">
+        <span>Filtering by skill resonance: <strong id="active-skill-name"></strong></span>
+        <button id="btn-reset-skill-filter" class="hud-pill" type="button">Reset Filter</button>
+      </div>
+
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <!-- SECTION 04: PASSIVE PERKS (EDUCATION, LANGUAGES & LEADERSHIP) -->
+    <section id="perks" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker mono">04 // PASSIVE PERKS &amp; CREDENTIALS</div>
+          <h2 class="section-title">Education, Languages &amp; Leadership</h2>
+        </div>
+      </div>
+
+      <div class="perks-grid">
+        <div class="hud-frame perk-card">
+          <div class="perk-kicker mono text-sky">ACADEMIC &amp; INTENSIVE</div>
+          <h3 class="perk-title">Reboot01 &amp; University of Chester</h3>
+          <ul class="perk-list">
+            <li>
+              <strong>Full-Stack &amp; Systems Program</strong> &mdash; Reboot01 Coding Institute (01 Edu), Bahrain <span class="mono text-muted">(Apr 2025 &ndash; Present)</span>
+            </li>
+            <li>
+              <strong>BSc (Hons) Computer Science</strong> &mdash; University of Chester, United Kingdom <span class="mono text-muted">(2014)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hud-frame perk-card">
+          <div class="perk-kicker mono text-violet">COMMUNICATION PROTOCOLS</div>
+          <h3 class="perk-title">Bilingual Fluency</h3>
+          <div class="lang-bars">
+            <div class="lang-item">
+              <div class="lang-head"><span>English</span><span class="mono text-sky">Native / Bilingual</span></div>
+              <div class="stat-track"><div class="stat-fill blue" style="width: 100%;"></div></div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-head"><span>Arabic</span><span class="mono text-violet">Fluent</span></div>
+              <div class="stat-track"><div class="stat-fill violet" style="width: 96%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-frame perk-card">
+          <div class="perk-kicker mono text-sky">GUILD LEADERSHIP</div>
+          <h3 class="perk-title">Community &amp; Team Captain</h3>
+          <ul class="perk-list">
+            <li><strong>Founded University Futsal Society</strong> &mdash; scaled to <strong>70+ active members</strong> in year one.</li>
+            <li><strong>Co-Captained University Volleyball Team</strong> &mdash; grew student participation by <strong>100%</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: COMMS / CONTACT -->
+    <section id="comms" class="section-block">
+      <div class="hud-frame comms-card">
+        <div class="comms-left">
+          <div class="section-kicker mono">05 // OPEN TRANSMISSION</div>
+          <h2 class="section-title">Ready for the Next Mission</h2>
+          <p class="comms-copy">
+            Open to backend, full-stack, and systems engineering roles—as well as ambitious architectural collaborations. Reach out directly or explore my repositories.
+          </p>
+        </div>
+
+        <div class="comms-right">
+          <button id="btn-comms-email" class="comms-action primary" type="button">
+            <span class="mono comms-label">EMAIL (CLICK TO COPY)</span>
+            <span class="comms-val">mahmood.marzooq@gmail.com</span>
+          </button>
+          <a href="tel:+97336334429" class="comms-action">
+            <span class="mono comms-label">PHONE &middot; BAHRAIN</span>
+            <span class="comms-val">+973 3633 4429</span>
+          </a>
+          <div class="comms-socials">
+            <a href="https://github.com/Sun-Sun" target="_blank" rel="noopener noreferrer" class="hud-pill">GitHub / Sun-Sun &#8599;</a>
+            <a href="https://learn.reboot01.com/git/mmarzooq" target="_blank" rel="noopener noreferrer" class="hud-pill">Gitea / mmarzooq &#8599;</a>
+            <a href="https://www.linkedin.com/in/mahmood-marzooq-522b5773" target="_blank" rel="noopener noreferrer" class="hud-pill">LinkedIn &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer mono">
+      <span>MAHMOOD MARZOOQ // ASTRAL HUD PORTFOLIO</span>
+      <span>BUILT WITH ZERO-DEPENDENCY VANILLA JS, CSS &amp; SVG</span>
+    </footer>
+  </main>
+
+  <!-- PROJECT INSPECTOR MODAL -->
+  <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="hud-frame modal-panel">
+      <div class="card-bar">
+        <span id="modal-slot" class="mono text-sky">SLOT 01 // MISSION DOSSIER</span>
+        <button id="btn-close-modal" class="hud-pill" type="button" aria-label="Close Project Dossier">ESC &times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-head">
+          <h3 id="modal-title" class="modal-title"></h3>
+          <span id="modal-year" class="rank-pill"></span>
+        </div>
+        <p id="modal-subtitle" class="modal-subtitle"></p>
+        <div class="modal-section-label mono">ENGINEERING HIGHLIGHTS</div>
+        <ul id="modal-bullets" class="brief-bullets"></ul>
+        <div class="modal-section-label mono">ARCHITECTURE &amp; STACK</div>
+        <div id="modal-stack" class="tag-row"></div>
+        <div class="modal-footer">
+          <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="cta-primary">View Source Repository &#8599;</a>
+          <button id="btn-modal-done" class="cta-ghost" type="button">Close Dossier</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK JUMP COMMAND PALETTE (/ or Ctrl+K) -->
+  <div id="palette-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Quick Jump Palette">
+    <div class="hud-frame palette-panel">
+      <div class="palette-input-row">
+        <span class="mono text-sky">&gt;</span>
+        <input id="palette-input" type="text" placeholder="Jump to section, project, loadout, or copy email..." autocomplete="off" />
+        <span class="mono text-muted" style="font-size:12px;">ESC</span>
+      </div>
+      <div id="palette-list" class="palette-list"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
